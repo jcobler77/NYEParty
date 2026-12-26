@@ -80,6 +80,9 @@ create policy "hide or undo" on public.comments for update to anon using (true) 
 alter publication supabase_realtime add table public.items, public.claims, public.comments;
 
 insert into public.items (category,name,detail,slots,sort) values
+('Food','Beef tenderloin','5.9 lb, smoked',1,1),
+('Food','Potatoes','Dairy-free if possible',1,2),
+('Food','Green beans, asparagus, or Brussels sprouts','Pick one and tell us which',1,3),
 ('Food','Shrimp cocktail','With gluten-free cocktail sauce',1,10),
 ('Food','Prosciutto-wrapped pear or melon','',1,20),
 ('Food','Hummus and cut veggies','',1,30),
