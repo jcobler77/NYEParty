@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Midnight in Manhattan</title>
+<meta name="description" content="New Year's Eve party: see what's needed and claim what you'll bring.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#260d2e;--panel:#371742;--line:#64406f;--ink:#fdf1e3;--soft:#dcc3d6;--hot:#ff6f7d;--champ:#f6d9a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#481a55;text-align:center;overflow:hidden}
+header div{padding:30px 16px 0}
+h1{font:400 clamp(34px,9vw,52px)/1.05 Limelight,Georgia,serif;margin:0 0 10px;color:var(--champ)}
+p{margin:0 0 8px}header svg{display:block;width:100%;height:150px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:22px 16px 110px}
+.host{color:var(--soft);margin-bottom:14px}
+#status{font-size:15px;color:var(--champ);font-weight:600;margin-bottom:4px}
+h2{font:400 26px/1.1 Limelight,Georgia,serif;color:var(--champ);margin:32px 0 4px}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+h3{font-size:18px;line-height:1.3;margin:0}.sub{color:var(--soft);font-size:15px;margin:2px 0 0}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:22px;border:0;padding:8px 18px;cursor:pointer;color:var(--ink);background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--champ);outline-offset:2px}
+.go{background:var(--hot);color:#260d2e;flex:none}.go:disabled{opacity:.6}
+.out{border:1px solid var(--line)}.link{padding:8px 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:12px;padding:4px 6px 4px 14px;margin-top:8px}
+.row span{padding:6px 0}.row b{color:var(--champ)}.row button{flex:none;padding:8px 10px;font-size:15px;color:var(--soft)}
+.fab{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);text-align:center}
+.fab button{width:100%;max-width:688px}
+dialog{border:0;border-radius:18px;background:var(--panel);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:22px}
+dialog::backdrop{background:#12041799}
+dialog h2{margin:0 0 12px}label{display:block;font-weight:600;font-size:15px;margin-top:12px}
+input,textarea,select{display:block;width:100%;font:17px Figtree,system-ui,sans-serif;margin-top:5px;padding:11px 12px;border-radius:10px;border:1px solid #8a6696;background:var(--bg);color:var(--ink)}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+#err{color:#ffb3ba;margin:12px 0 0}#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:#260d2e;border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between}
+#toast button{color:#7d1230}[hidden]{display:none!important}
+</style></head><body>
+<header><div><h1>Midnight in Manhattan</h1>
+<p>Thursday, December 31, from 6:00 PM</p><p>We toast at 9:00, when the ball drops in New York.</p></div>
+<svg viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#f6d9a8"><circle cx="70" cy="30" r="2"/><circle cx="170" cy="52" r="1.6"/><circle cx="262" cy="20" r="2"/><circle cx="452" cy="26" r="1.8"/><circle cx="560" cy="48" r="2"/><circle cx="655" cy="22" r="1.6"/></g>
+<path fill="#36123f" d="M0 150V92h42V70h40v30h36V58h44v40h40V78h46v26h40V66h30v30h44V80h40v24h42V60h46v38h40V74h44v28h40V84h46v18h40V72h40v78z"/>
+<path d="M360 12V70" stroke="#f6d9a8" stroke-width="3"/><circle cx="360" cy="34" r="15" fill="#ff6f7d"/><path d="M346 29q14 7 28 0M346 39q14 7 28 0M360 19v30" stroke="#fdf1e3" stroke-width="1.5" fill="none"/>
+<path fill="#260d2e" d="M0 150v-34h60v-18h34v24h52V96h12l10-20 10 20h12v28h60v-20h50v20h36V84h8V70h32v14h8v40h36v-24h52v22h48V92h12l8-16 8 16h12v32h54v-22h44v16h62v32z"/>
+<g fill="#f6d9a8"><path d="M72 108h6v8h-6zM162 104h6v8h-6zM176 104h6v8h-6zM162 120h6v8h-6zM268 114h6v8h-6zM350 92h6v8h-6zM364 92h6v8h-6zM350 108h6v8h-6zM446 110h6v8h-6zM538 102h6v8h-6zM552 118h6v8h-6zM626 110h6v8h-6z"/></g></svg></header>
+<main>
+<p class="host">Tenderloin, potatoes, green beans, and cocktails are covered. Please note any nuts, gluten, dairy, or shellfish in what you bring, and tell us about allergies.</p>
+<p id="status" role="status">Loading the list…</p>
+<div id="list"></div>
+<section><h2>Notes for everyone</h2><div id="notes"></div><button class="out" id="addNote" style="margin-top:12px">Leave a note</button></section>
+</main>
+<div class="fab"><button class="go" id="addItem">Bring something else</button></div>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt"></h2>
+<div id="wItem"><label for="fi">What are you bringing?</label><input id="fi" maxlength="80"><label for="fc">Type</label><select id="fc"><option>Food</option><option>Drinks</option><option>Supplies</option><option>Games</option></select></div>
+<label for="fn">Your name</label><input id="fn" maxlength="40" autocomplete="name">
+<label for="ft" id="fl"></label><textarea id="ft" rows="3"></textarea>
+<p id="err" role="alert" hidden></p>
+<div class="acts"><button type="button" class="out" id="cancel">Cancel</button><button class="go" id="save"></button></div></form></dialog>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ok=window.supabase&&/^https:/.test(PARTY.url),sb=ok?supabase.createClient(PARTY.url,PARTY.key,{auth:{persistSession:false}}):null;
+let d={items:[],claims:[],comments:[]},mode=null,busy=false,seq=0,timer,tt;
+const store={get(){try{return localStorage.getItem('party-name')||''}catch{return''}},set(v){try{localStorage.setItem('party-name',v)}catch{}}};
+const line=(c,t,text)=>`<div class="row"><span><b>${esc(c.name)}</b>${text?': '+esc(text):''}</span><button data-act="hide" data-t="${t}" data-id="${c.id}" aria-label="Remove ${esc(c.name)}'s ${t==='claims'?'sign-up':'note'}">Remove</button></div>`;
+function draw(){
+  let open=0;
+  $('list').innerHTML=['Food','Drinks','Supplies','Games'].map(cat=>{
+    const its=d.items.filter(i=>i.category===cat);if(!its.length)return'';
+    return`<section><h2>${cat}</h2>${its.map(i=>{
+      const cl=d.claims.filter(c=>c.item_id===i.id),co=d.comments.filter(c=>c.item_id===i.id),left=i.slots-cl.length;if(left>0)open+=left;
+      return`<div class="item"><div class="top"><div><h3>${esc(i.name)}</h3>${i.detail?`<p class="sub">${esc(i.detail)}</p>`:''}${i.slots>1?`<p class="sub">${Math.max(left,0)} of ${i.slots} spots open</p>`:''}</div>${left>0?`<button class="go" data-act="claim" data-id="${i.id}" aria-label="I'll bring ${esc(i.name)}">I'll bring it</button>`:''}</div>${cl.map(c=>line(c,'claims',c.note)).join('')}${co.map(c=>line(c,'comments',c.body)).join('')}<button class="link" data-act="comment" data-id="${i.id}" aria-label="Comment on ${esc(i.name)}">Comment</button>${i.added_by&&!cl.length?` &nbsp; <button class="link" data-act="hide" data-t="items" data-id="${i.id}" aria-label="Remove ${esc(i.name)}">Remove item</button>`:''}</div>`}).join('')}</section>`}).join('');
+  $('notes').innerHTML=d.comments.filter(c=>c.item_id==null).map(c=>line(c,'comments',c.body)).join('')||'<p class="sub">Allergies, questions, running late? Say so here.</p>';
+  $('status').textContent=open?`${open} ${open===1?'spot':'spots'} still open`:"Everything's covered. Extras are welcome.";
+}
+async function load(){
+  const n=++seq;
+  try{
+    const r=await Promise.all(['items','claims','comments'].map(t=>sb.from(t).select('*').order('id')));
+    const e=r.find(x=>x.error);if(e)throw e.error;if(n!==seq)return;
+    const[i,c,m]=r.map(x=>x.data.filter(y=>!y.removed));
+    d={items:i.sort((a,b)=>a.sort-b.sort||a.id-b.id),claims:c,comments:m};draw();
+  }catch{if(n===seq)$('status').textContent="Can't reach the list right now. Trying again…"}
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(load,120)};
+const run=async q=>{const r=await q;if(r.error)throw r.error;return r};
+const say=e=>/already_taken/.test(e?.message)?'Someone just claimed that one. Pick another?':/item_gone/.test(e?.message)?'That item was removed.':/list_full/.test(e?.message)?'The list is full. Text Jon or Fawn.':"That didn't save. Check your connection and try again.";
+function toast(msg,undo){clearTimeout(tt);const t=$('toast');t.firstChild.textContent=msg;t.lastChild.hidden=!undo;t.lastChild.onclick=async()=>{t.hidden=true;try{await undo();soon()}catch(e){toast(say(e))}};t.hidden=false;tt=setTimeout(()=>t.hidden=true,8000)}
+function ask(kind,item){
+  mode={kind,item};$('f').reset();$('err').hidden=true;$('fn').value=store.get();
+  $('wItem').hidden=kind!=='item';const cm=kind==='comment';
+  $('dt').textContent=kind==='item'?'Bring something else':cm?(item?item.name:'Leave a note'):item.name;
+  $('fl').textContent=cm?'Comment':item?.category==='Games'?'Which game?':'Details or allergens (optional)';
+  $('ft').maxLength=cm?400:160;$('save').textContent=cm?'Post':kind==='item'?'Add it':"I'll bring it";$('dlg').showModal();
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const name=$('fn').value.trim(),text=$('ft').value.trim(),thing=$('fi').value.trim(),{kind,item}=mode;
+  const miss=kind==='item'&&!thing?"Tell us what you're bringing.":!name?'Add your name.':kind==='comment'&&!text?'Write a comment first.':'';
+  if(miss){$('err').textContent=miss;$('err').hidden=false;return}
+  busy=true;$('save').disabled=true;store.set(name);
+  try{
+    if(kind==='comment')await run(sb.from('comments').insert({item_id:item?item.id:null,name,body:text}));
+    else{
+      let id=item?.id;
+      if(kind==='item'){id=mode.newId;if(!id)id=mode.newId=(await run(sb.from('items').insert({category:$('fc').value,name:thing,detail:'',added_by:name}).select('id').single())).data.id}
+      await run(sb.from('claims').insert({item_id:id,name,note:text}));
+    }
+    $('dlg').close();toast(kind==='comment'?'Posted':'You\'re signed up. Thank you!');soon();
+  }catch(x){$('err').textContent=say(x);$('err').hidden=false;soon()}
+  finally{busy=false;$('save').disabled=false}
+};
+$('cancel').onclick=()=>$('dlg').close();
+$('addItem').onclick=()=>ask('item');$('addNote').onclick=()=>ask('comment');
+document.querySelector('main').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const id=+b.dataset.id,t=b.dataset.t;
+  if(b.dataset.act!=='hide')return ask(b.dataset.act,d.items.find(i=>i.id===id));
+  const set=v=>run(sb.from(t).update({removed:v}).eq('id',id));
+  b.disabled=true;try{await set(true);toast('Removed',()=>set(false));soon()}catch(x){b.disabled=false;toast(say(x))}
+});
+if(sb){
+  load();
+  let ch=sb.channel('party');for(const table of['items','claims','comments'])ch=ch.on('postgres_changes',{event:'*',schema:'public',table},soon);
+  ch.subscribe(s=>{if(s==='SUBSCRIBED')soon()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+  setInterval(()=>{if(!document.hidden)load()},20000);
+}else $('status').textContent='The list isn\'t connected yet.';
+}</script></body></html>
