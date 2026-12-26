@@ -60,7 +60,8 @@ input,textarea,select{display:block;width:100%;font:17px Figtree,system-ui,sans-
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt"></h2>
 <div id="wItem"><label for="fi">What are you bringing?</label><input id="fi" maxlength="80"><label for="fc">Type</label><select id="fc"><option>Food</option><option>Drinks</option><option>Supplies</option><option>Games</option></select></div>
-<label for="fn">Your name</label><input id="fn" maxlength="40" autocomplete="name">
+<label for="fn">Who’s bringing it?</label><select id="fn"><option value="">Choose your family</option><option>Cobler</option><option>Schuch</option><option>Broome</option><option>Mageo</option><option value="other">Someone else</option></select>
+<div id="wOther" hidden><label for="fo">Your name</label><input id="fo" maxlength="40" autocomplete="name"></div>
 <label for="ft" id="fl"></label><textarea id="ft" rows="3"></textarea>
 <p id="err" role="alert" hidden></p>
 <div class="acts"><button type="button" class="out" id="cancel">Cancel</button><button class="go" id="save"></button></div></form></dialog>
@@ -99,17 +100,20 @@ const soon=()=>{clearTimeout(timer);timer=setTimeout(load,120)};
 const run=async q=>{const r=await q;if(r.error)throw r.error;return r};
 const say=e=>/already_taken/.test(e?.message)?'Someone just claimed that one. Pick another?':/item_gone/.test(e?.message)?'That item was removed.':/list_full/.test(e?.message)?'The list is full. Text Jon or Fawn.':"That didn't save. Check your connection and try again.";
 function toast(msg,undo){clearTimeout(tt);const t=$('toast');t.firstChild.textContent=msg;t.lastChild.hidden=!undo;t.lastChild.onclick=async()=>{t.hidden=true;try{await undo();soon()}catch(e){toast(say(e))}};t.hidden=false;tt=setTimeout(()=>t.hidden=true,8000)}
+const other=()=>$('wOther').hidden=$('fn').value!=='other';
+$('fn').onchange=()=>{other();if($('fn').value==='other')$('fo').focus()};
 function ask(kind,item){
-  mode={kind,item};$('f').reset();$('err').hidden=true;$('fn').value=store.get();
+  mode={kind,item};$('f').reset();$('err').hidden=true;{const n=store.get(),known=[...$('fn').options].some(o=>o.value===n&&n!=='other');$('fn').value=known?n:n?'other':'';$('fo').value=known?'':n;other()}
   $('wItem').hidden=kind!=='item';const cm=kind==='comment';
   $('dt').textContent=kind==='item'?'Bring something else':cm?(item?item.name:'Leave a note'):item.name;
+  document.querySelector('label[for=fn]').textContent=cm?'Who’s writing?':'Who’s bringing it?';
   $('fl').textContent=cm?'Comment':item?.category==='Games'?'Which game?':'Details or allergens (optional)';
   $('ft').maxLength=cm?400:160;$('save').textContent=cm?'Post':kind==='item'?'Add it':"I'll bring it";$('dlg').showModal();
 }
 $('f').onsubmit=async e=>{
   e.preventDefault();if(busy)return;
-  const name=$('fn').value.trim(),text=$('ft').value.trim(),thing=$('fi').value.trim(),{kind,item}=mode;
-  const miss=kind==='item'&&!thing?"Tell us what you're bringing.":!name?'Add your name.':kind==='comment'&&!text?'Write a comment first.':'';
+  const name=($('fn').value==='other'?$('fo').value:$('fn').value).trim(),text=$('ft').value.trim(),thing=$('fi').value.trim(),{kind,item}=mode;
+  const miss=kind==='item'&&!thing?"Tell us what you're bringing.":!name?($('fn').value==='other'?'Add your name.':'Choose your family.'):kind==='comment'&&!text?'Write a comment first.':'';
   if(miss){$('err').textContent=miss;$('err').hidden=false;return}
   busy=true;$('save').disabled=true;store.set(name);
   try{
