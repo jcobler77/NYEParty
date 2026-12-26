@@ -90,6 +90,7 @@ insert into public.items (category,name,detail,slots,sort) values
 ('Food','Cheese board','With gluten-free crackers',1,50),
 ('Food','Winter salad','Dressing on the side',1,60),
 ('Food','Chocolate-dipped strawberries and clementines','Dairy-free dark chocolate',1,70),
+('Drinks','Cocktails','Plus mocktails for the kids',1,100),
 ('Drinks','Prosecco','2 bottles',1,110),
 ('Drinks','Sparkling cider','3 bottles',1,120),
 ('Drinks','Ginger beer and club soda','6 cans gluten-free ginger beer, 2 liters club soda',1,130),
