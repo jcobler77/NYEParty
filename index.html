@@ -19,6 +19,8 @@ main{max-width:720px;margin:auto;padding:22px 16px 110px}
 .host{color:var(--soft);margin-bottom:14px}
 #status{font-size:15px;color:var(--champ);font-weight:600;margin-bottom:4px}
 h2{font:400 26px/1.1 Limelight,Georgia,serif;color:var(--champ);margin:32px 0 4px}
+details{background:var(--panel);border-radius:14px;padding:0 16px;margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0;color:var(--champ)}
+#wl{padding-bottom:8px}#wl div{border-top:1px solid var(--line);padding:10px 0}#wl ul{margin:2px 0 0;padding-left:20px}.new{color:var(--hot);font-weight:600;font-size:15px}
 .item{border-top:1px solid var(--line);padding:14px 0}
 .top{display:flex;gap:12px;align-items:center;justify-content:space-between}
 h3{font-size:18px;line-height:1.3;margin:0}.sub{color:var(--soft);font-size:15px;margin:2px 0 0}
@@ -50,6 +52,7 @@ input,textarea,select{display:block;width:100%;font:17px Figtree,system-ui,sans-
 <main>
 <p class="host">Tenderloin, potatoes, green beans, and cocktails are covered. Please note any nuts, gluten, dairy, or shellfish in what you bring, and tell us about allergies.</p>
 <p id="status" role="status">Loading the list…</p>
+<details id="who"><summary>Who’s bringing what <span id="wc"></span></summary><div id="wl"></div></details>
 <div id="list"></div>
 <section><h2>Notes for everyone</h2><div id="notes"></div><button class="out" id="addNote" style="margin-top:12px">Leave a note</button></section>
 </main>
@@ -75,7 +78,11 @@ function draw(){
     const its=d.items.filter(i=>i.category===cat);if(!its.length)return'';
     return`<section><h2>${cat}</h2>${its.map(i=>{
       const cl=d.claims.filter(c=>c.item_id===i.id),co=d.comments.filter(c=>c.item_id===i.id),left=i.slots-cl.length;if(left>0)open+=left;
-      return`<div class="item"><div class="top"><div><h3>${esc(i.name)}</h3>${i.detail?`<p class="sub">${esc(i.detail)}</p>`:''}${i.slots>1?`<p class="sub">${Math.max(left,0)} of ${i.slots} spots open</p>`:''}</div>${left>0?`<button class="go" data-act="claim" data-id="${i.id}" aria-label="I'll bring ${esc(i.name)}">I'll bring it</button>`:''}</div>${cl.map(c=>line(c,'claims',c.note)).join('')}${co.map(c=>line(c,'comments',c.body)).join('')}<button class="link" data-act="comment" data-id="${i.id}" aria-label="Comment on ${esc(i.name)}">Comment</button>${i.added_by&&!cl.length?` &nbsp; <button class="link" data-act="hide" data-t="items" data-id="${i.id}" aria-label="Remove ${esc(i.name)}">Remove item</button>`:''}</div>`}).join('')}</section>`}).join('');
+      return`<div class="item"><div class="top"><div><h3>${esc(i.name)}</h3>${i.detail?`<p class="sub">${esc(i.detail)}</p>`:''}${i.added_by?`<p class="new">Added by ${esc(i.added_by)}</p>`:''}${i.slots>1?`<p class="sub">${Math.max(left,0)} of ${i.slots} spots open</p>`:''}</div>${left>0?`<button class="go" data-act="claim" data-id="${i.id}" aria-label="I'll bring ${esc(i.name)}">I'll bring it</button>`:''}</div>${cl.map(c=>line(c,'claims',c.note)).join('')}${co.map(c=>line(c,'comments',c.body)).join('')}<button class="link" data-act="comment" data-id="${i.id}" aria-label="Comment on ${esc(i.name)}">Comment</button>${i.added_by&&!cl.length?` &nbsp; <button class="link" data-act="hide" data-t="items" data-id="${i.id}" aria-label="Remove ${esc(i.name)}">Remove item</button>`:''}</div>`}).join('')}</section>`}).join('');
+  const by=new Map();
+  for(const c of d.claims){const i=d.items.find(x=>x.id===c.item_id);if(!i)continue;const k=c.name.trim().toLowerCase();if(!by.has(k))by.set(k,{n:c.name.trim(),l:[]});by.get(k).l.push([i,c])}
+  $('wc').textContent=by.size?`(${by.size} ${by.size===1?'name':'names'})`:'';
+  $('wl').innerHTML=[...by.values()].sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<div><b>${esc(p.n)}</b><ul>${p.l.map(([i,c])=>`<li>${esc(i.name)}${c.note?`: ${esc(c.note)}`:''}${i.added_by?' <span class="new">Added to the menu</span>':''}</li>`).join('')}</ul></div>`).join('')||'<p class="sub">No one has signed up yet.</p>';
   $('notes').innerHTML=d.comments.filter(c=>c.item_id==null).map(c=>line(c,'comments',c.body)).join('')||'<p class="sub">Allergies, questions, running late? Say so here.</p>';
   $('status').textContent=open?`${open} ${open===1?'spot':'spots'} still open`:"Everything's covered. Extras are welcome.";
 }
